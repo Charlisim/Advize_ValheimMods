@@ -1,81 +1,83 @@
-# Advize_ValheimMods (fork para servidores mixtos)
+# Advize_ValheimMods (mixed-server fork)
 
-Fork de los mods de Valheim de [Advize](https://github.com/AdvizeGH/Advize_ValheimMods). Este fork solo cambia **PlantEverything** y **PlantEasily**. El resto de mods del repositorio está igual que en el original.
+**English** | [Español](README.es.md)
 
-El objetivo del fork es que los dos mods se puedan usar en un servidor dedicado donde **no todos los jugadores tienen mods**. Quien no instala nada entra y juega con normalidad.
+Fork of [Advize's Valheim mods](https://github.com/AdvizeGH/Advize_ValheimMods). This fork only changes **PlantEverything** and **PlantEasily**. The other mods in the repository are the same as upstream.
 
-## Descarga e instalación
+The goal of the fork is to make both mods usable on a dedicated server where **not every player runs mods**. Players who install nothing can join and play normally.
 
-1. Instala [BepInEx para Valheim](https://thunderstore.io/c/valheim/p/denikson/BepInExPack_Valheim/).
-2. Descarga los DLL de la [última release](https://github.com/Charlisim/Advize_ValheimMods/releases/latest).
-3. Copia cada DLL a `Valheim/BepInEx/plugins/`. Puede ir en una subcarpeta.
-4. Arranca el juego. Los archivos de configuración se crean solos en `Valheim/BepInEx/config/`.
+## Download and install
 
-| Mod | DLL | Dónde se instala |
+1. Install [BepInEx for Valheim](https://thunderstore.io/c/valheim/p/denikson/BepInExPack_Valheim/).
+2. Download the DLLs from the [latest release](https://github.com/Charlisim/Advize_ValheimMods/releases/latest).
+3. Copy each DLL into `Valheim/BepInEx/plugins/`. A subfolder is fine.
+4. Start the game. The config files are created in `Valheim/BepInEx/config/`.
+
+| Mod | DLL | Where to install it |
 | --- | --- | --- |
-| PlantEverything 1.21.4 | `Advize_PlantEverything.dll` | En el servidor y en cada cliente que quiera plantar las piezas nuevas |
-| PlantEasily 2.3.1 | `Advize_PlantEasily.dll` | Solo en el cliente de quien lo quiera usar |
+| PlantEverything 1.21.4 | `Advize_PlantEverything.dll` | On the server and on every client that wants to plant the new pieces |
+| PlantEasily 2.3.1 | `Advize_PlantEasily.dll` | Only on the client of whoever wants to use it |
 
 ## PlantEasily
 
-Permite plantar con el cultivador en cuadrícula, cosechar en área y replantar al cosechar.
+Lets you plant in a grid with the cultivator, harvest an area at once and replant on harvest.
 
-### Atajos
+### Shortcuts
 
-Todos funcionan solo **con el cultivador en la mano**, salvo la cosecha en área. Se pueden cambiar en la sección `[Controls]` de `advize.PlantEasily.cfg`.
+All of them work only **while holding the cultivator**, except area harvesting. You can change them in the `[Controls]` section of `advize.PlantEasily.cfg`.
 
-| Acción | Teclado | Mando | Ajuste |
+| Action | Keyboard | Gamepad | Setting |
 | --- | --- | --- | --- |
-| Más columnas en la cuadrícula | `Ctrl derecho` + `→` | `LB` + cruceta derecha | `KeyboardModifierKey`, `IncreaseXKey` |
-| Menos columnas | `Ctrl derecho` + `←` | `LB` + cruceta izquierda | `DecreaseXKey` |
-| Más filas | `Ctrl derecho` + `↑` | `LB` + cruceta arriba | `IncreaseYKey` |
-| Menos filas | `Ctrl derecho` + `↓` | `LB` + cruceta abajo | `DecreaseYKey` |
-| Activar o desactivar el mod | `F8` | | `EnableModKey` |
-| Activar o desactivar el ajuste a la cuadrícula | `F10` | | `EnableSnappingKey` |
-| Activar o desactivar replantar al cosechar | `F6` | | `ToggleAutoReplantKey` |
-| Cosechar todo lo que hay alrededor | `Mayús izquierda` + `E` | tecla alternativa + usar | `KeyboardHarvestModifierKey` |
+| More grid columns | `Right Ctrl` + `→` | `LB` + D-pad right | `KeyboardModifierKey`, `IncreaseXKey` |
+| Fewer columns | `Right Ctrl` + `←` | `LB` + D-pad left | `DecreaseXKey` |
+| More rows | `Right Ctrl` + `↑` | `LB` + D-pad up | `IncreaseYKey` |
+| Fewer rows | `Right Ctrl` + `↓` | `LB` + D-pad down | `DecreaseYKey` |
+| Turn the mod on or off | `F8` | | `EnableModKey` |
+| Turn grid snapping on or off | `F10` | | `EnableSnappingKey` |
+| Turn replant on harvest on or off | `F6` | | `ToggleAutoReplantKey` |
+| Harvest everything around you | `Left Shift` + `E` | alternate key + use | `KeyboardHarvestModifierKey` |
 
-`LB` es el botón `JoystickButton4`, que se cambia con `GamepadModifierKey`. La tecla `E` es la tecla de usar del juego.
+`LB` is `JoystickButton4`, which you change with `GamepadModifierKey`. `E` is the game's use key.
 
-### Cómo funciona la cuadrícula
+### How the grid works
 
-- La cuadrícula empieza en 2 filas por 2 columnas. Los ajustes `Rows` y `Columns` de la sección `[General]` guardan el tamaño.
-- El juego muestra las siluetas de todo lo que se va a plantar antes de colocarlo.
-- Cada planta gasta sus materiales, aguante y durabilidad del cultivador, igual que plantarla a mano.
-- `MaxConcurrentPlacements` limita cuántas piezas se colocan de una vez. Por defecto son 500.
-- El radio de la cosecha en área es `HarvestRadius`. Por defecto son 3 metros.
+- The grid starts at 2 rows by 2 columns. The `Rows` and `Columns` settings in `[General]` store the size.
+- The game shows the silhouette of everything that will be planted before you place it.
+- Every plant costs its materials, stamina and cultivator durability, the same as planting it by hand.
+- `MaxConcurrentPlacements` limits how many pieces are placed at once. The default is 500.
+- The area harvest radius is `HarvestRadius`. The default is 3 meters.
 
 ## PlantEverything
 
-Añade al cultivador bayas, setas, flores, árboles y otros recursos que el juego no deja plantar. No tiene atajos de teclado. Las piezas nuevas aparecen en el menú del cultivador.
+Adds berries, mushrooms, flowers, trees and other resources the game does not let you plant to the cultivator. It has no keyboard shortcuts. The new pieces show up in the cultivator menu.
 
-La configuración está en `advize.PlantEverything.cfg`. El servidor impone su configuración a los clientes que tienen el mod.
+The config is in `advize.PlantEverything.cfg`. The server enforces its config on clients that have the mod.
 
-## Qué cambia este fork
+## What this fork changes
 
-### Servidores con jugadores sin mods
+### Servers with unmodded players
 
-- **PlantEverything ya no deja plantar por defecto lo que se rompe con jugadores sin el mod.** Los brotes ancestral, de Yggdrasil, de abedul otoñal y de fresno, las ramas y el sílex quedan desactivados en `DisabledResourceNames`. Esas piezas desaparecían o no crecían cuando la zona la cargaba un jugador sin el mod.
-- **Un jugador sin el mod puede recoger** lo que otro ha plantado. No puede plantar las piezas nuevas.
+- **PlantEverything no longer lets you plant, by default, what breaks with unmodded players.** Ancient, Yggdrasil, autumn birch and ashwood saplings, branches and flint are disabled in `DisabledResourceNames`. Those pieces disappeared or did not grow when the zone was loaded by a player without the mod.
+- **A player without the mod can pick** what someone else planted. They cannot plant the new pieces.
 
-Para volver a permitir una de esas piezas, quítala de `DisabledResourceNames` en la configuración del servidor.
+To allow one of those pieces again, remove it from `DisabledResourceNames` in the server config.
 
-### Arreglos
+### Fixes
 
-- PlantEverything ya no depende de la posición exacta de una variable interna del juego al hacer crecer los árboles. Una actualización del juego lo rompía con más facilidad.
-- PlantEasily olvida a los 5 segundos la intención de replantar un cultivo. Antes podía replantar uno distinto mucho más tarde.
-- PlantEasily ya no deja la durabilidad del cultivador en negativo.
+- PlantEverything no longer depends on the exact slot of an internal game variable when growing trees. A game update could break it more easily before.
+- PlantEasily forgets the intent to replant a crop after 5 seconds. Before, it could replant a different one much later.
+- PlantEasily no longer leaves the cultivator durability below zero.
 
-## Compilar en Linux
+## Building on Linux
 
-Hace falta el SDK de .NET y una instalación de Valheim con BepInEx.
+You need the .NET SDK and a Valheim install with BepInEx.
 
 ```bash
-VALHEIM_INSTALL=/ruta/a/Valheim build-linux/build.sh
+VALHEIM_INSTALL=/path/to/Valheim build-linux/build.sh
 ```
 
-Los DLL quedan en `build-linux/out/<Mod>/<Mod>.dll`.
+The DLLs end up in `build-linux/out/<Mod>/<Mod>.dll`.
 
-## Licencia
+## License
 
-GPL-3.0, como el original. Todo el mérito de los mods es de [Advize](https://github.com/AdvizeGH).
+GPL-3.0, like upstream. All credit for the mods goes to [Advize](https://github.com/AdvizeGH).
