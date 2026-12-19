@@ -8,6 +8,8 @@ using static ConfigEventHandlers;
 
 sealed class ModConfig
 {
+    private const string MixedServerDisabledResources = "Ancient_Sapling,Ygga_Sapling,Autumn_Birch_Sapling,Ashwood_Sapling,Pickable_Branch,Pickable_Flint";
+
     private readonly ConfigFile ConfigFile;
     private readonly ConfigSync ConfigSync;
 
@@ -291,8 +293,9 @@ sealed class ModConfig
         disabledResourceNames = Config(
             "General",
             "DisabledResourceNames",
-            "",
-            new ConfigDescription("To disable specific resources added by this mod (and not add them to the cultivator), list their prefab names here separated by a comma. Names are case-sensitive.",
+            MixedServerDisabledResources,
+            new ConfigDescription("To disable specific resources added by this mod (and not add them to the cultivator), list their prefab names here separated by a comma. Names are case-sensitive. " +
+            "The default disables what misbehaves when players without the mod share the world: the four custom saplings are invisible to them and do not grow while they own the area, and planted branches and flint are deleted once picked when they load the area. Clear the list if every player has the mod.",
             null, new ConfigurationManagerAttributes { Order = -1 }));
 
         //Difficulty

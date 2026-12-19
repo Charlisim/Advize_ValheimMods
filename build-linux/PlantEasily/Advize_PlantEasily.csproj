@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Advize_PlantEasily</AssemblyName>
+    <RootNamespace>Advize_PlantEasily</RootNamespace>
+    <Src>../../Advize_PlantEasily</Src>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(Src)/**/*.cs" Exclude="$(Src)/obj/**;$(Src)/bin/**" />
+  </ItemGroup>
+</Project>

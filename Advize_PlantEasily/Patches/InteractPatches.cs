@@ -9,7 +9,31 @@ using static ModUtils;
 [HarmonyPatch]
 static class InteractPatches
 {
-    private static readonly List<int> _instanceIDS = [];
+    // A pick is confirmed asynchronously by the pickable's owner, and may never be (already picked, no access).
+    // Entries expire so that a later pick by another player cannot trigger a replant paid from our inventory.
+    private const float ReplantIntentLifetime = 5f;
+    private static readonly Dictionary<int, float> _replantIntents = [];
+
+    private static void RememberReplantIntent(Pickable pickable) => _replantIntents[pickable.GetInstanceID()] = Time.time + ReplantIntentLifetime;
+
+    private static bool ConsumeReplantIntent(Pickable pickable)
+    {
+        int id = pickable.GetInstanceID();
+        return _replantIntents.TryGetValue(id, out float expiry) && _replantIntents.Remove(id) && Time.time <= expiry;
+    }
+
+    private static void DropExpiredReplantIntents()
+    {
+        if (_replantIntents.Count == 0) return;
+
+        List<int> expired = null;
+        foreach (KeyValuePair<int, float> kvp in _replantIntents)
+        {
+            if (Time.time > kvp.Value)
+                (expired ??= []).Add(kvp.Key);
+        }
+        expired?.ForEach(id => _replantIntents.Remove(id));
+    }
 
     [HarmonyPatch(typeof(Player), nameof(Player.Interact))]
     static void Prefix(Player __instance, GameObject go, bool hold, bool alt)
@@ -20,12 +44,14 @@ static class InteractPatches
         if (go.GetComponentInParent<Interactable>() is not Interactable interactable)
             return;
 
+        DropExpiredReplantIntents();
+
         if (config.ReplantOnHarvest && interactable is Pickable pickable)
         {
             string prefabName = Utils.GetPrefabName(pickable.gameObject);
 
             if (ReplantDB.Registry.ContainsKey(prefabName))
-                _instanceIDS.Add(pickable.GetInstanceID());
+                RememberReplantIntent(pickable);
         }
 
         if (!config.EnableBulkHarvest || (!ZInput.GetKey(config.KeyboardHarvestModifierKey, false) && !alt))
@@ -41,7 +67,7 @@ static class InteractPatches
                 string pickablePrefabName = Utils.GetPrefabName(extraPickable.gameObject);
 
                 if (ReplantDB.Registry.ContainsKey(pickablePrefabName))
-                    _instanceIDS.Add(extraPickable.GetInstanceID());
+                    RememberReplantIntent(extraPickable);
             }
 
             extraInteractable.Interact(__instance, hold, alt);
@@ -51,7 +77,7 @@ static class InteractPatches
     [HarmonyPatch(typeof(Pickable), nameof(Pickable.SetPicked))]
     static void Prefix(Pickable __instance, bool picked)
     {
-        if (!config.ModActive || !config.ReplantOnHarvest || _instanceIDS.Count == 0 || !picked || !_instanceIDS.Remove(__instance.GetInstanceID()))
+        if (!config.ModActive || !config.ReplantOnHarvest || _replantIntents.Count == 0 || !picked || !ConsumeReplantIntent(__instance))
             return;
 
         string plantPrefabKey = GetReplantPrefabKey(__instance);

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Advize_PlantEverything</AssemblyName>
+    <RootNamespace>Advize_PlantEverything</RootNamespace>
+    <Src>../../Advize_PlantEverything</Src>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(Src)/**/*.cs" Exclude="$(Src)/obj/**;$(Src)/bin/**" />
+    <EmbeddedResource Include="$(Src)/Assets/planteverything" LogicalName="Advize_PlantEverything.Assets.planteverything" />
+    <Reference Include="$(Src)/Libraries/ServerSync.dll" Private="false" />
+    <MergeAssembly Include="$(Src)/Libraries/ServerSync.dll" />
+  </ItemGroup>
+</Project>

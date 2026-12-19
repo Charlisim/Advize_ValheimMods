@@ -183,7 +183,7 @@ static class PlacementPatches
                     __instance.UseStamina(__instance.GetBuildStamina());
 
                 if (config.UseDurability && rightItem.m_shared.m_useDurability)
-                    rightItem.m_durability -= __instance.GetPlaceDurability(rightItem);
+                    rightItem.m_durability = Mathf.Max(0f, rightItem.m_durability - __instance.GetPlaceDurability(rightItem));
             }
         }
     }
